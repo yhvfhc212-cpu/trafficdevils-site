@@ -1,0 +1,179 @@
+:root{
+  --blue:#0b3d91; --blue-2:#2563eb;
+  --bg:#f0f6ff; --text:#333;
+}
+
+/* База */
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.header{background:var(--blue);color:#fff;padding:14px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:36px}
+.footer{background:var(--blue);color:#fff;text-align:center;padding:16px}
+.container{max-width:980px;margin:0 auto;padding:28px 20px}
+.btn{background:var(--blue-2);color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{filter:brightness(0.95)}
+
+/* Хиро-блок */
+.hero{
+  position:relative; min-height:70vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+}
+.hero h1{color:var(--blue);font-size:36px;margin-bottom:12px}
+.hero p{font-size:18px;max-width:760px;margin:0 auto 18px}
+
+/* Размытый логотип как фон (страницы с классом .bg-logo) */
+.bg-logo::before{
+  content:""; position:absolute; top:50%; left:50%;
+  width:min(1400px, 90vw); aspect-ratio:16/7;
+  background:url("logo.png") center/contain no-repeat;
+  filter:blur(10px) drop-shadow(0 0 28px rgba(37,99,235,.22));
+  opacity:.5; mix-blend-mode:multiply;
+  transform:translate(-50%,-50%) scale(1.02);
+  z-index:0; pointer-events:none;
+  animation:logoFadeIn 1.2s ease forwards, logoBreath 12s ease-in-out 1.2s infinite;
+}
+.hero > *{position:relative; z-index:1}
+@keyframes logoFadeIn{
+  0%{opacity:0; filter:blur(24px); transform:translate(-50%,-50%) scale(1.06)}
+  100%{opacity:.5; filter:blur(10px) drop-shadow(0 0 28px rgba(37,99,235,.22)); transform:translate(-50%,-50%) scale(1.02)}
+}
+@keyframes logoBreath{
+  0%,100%{transform:translate(-50%,-50%) scale(1.02); opacity:.5}
+  50%{transform:translate(-50%,-50%) scale(1.05); opacity:.56}
+}
+
+/* Документы */
+.docs-grid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.docs-grid img{
+  width:100%; height:300px; object-fit:cover;
+  border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.12); background:#fff;
+}
+.back{margin-top:18px}
+
+/* ===== Быстрое меню (flyout) ===== */
+.flyout{ position:fixed; top:72px; right:12px; z-index:9999; }
+.fab{
+  width:48px; height:48px; border-radius:12px; border:0;
+  background:var(--blue-2); color:#fff; font-weight:900; font-size:20px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.18); cursor:pointer; user-select:none;
+}
+.flyout .menu{
+  position:absolute; top:56px; right:0;
+  display:flex; flex-direction:column; gap:8px;
+  opacity:0; transform:translateY(-8px); pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.flyout.open .menu{ opacity:1; transform:translateY(0); pointer-events:auto; }
+.flyout .panel{
+  padding:10px; border-radius:14px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 14px 30px rgba(0,0,0,.18); backdrop-filter:blur(6px);
+}
+.flyout .menu a.btn{ width:260px; justify-content:flex-start; }
+
+@media (max-width:768px){
+  .hero h1{font-size:28px} .hero p{font-size:16px}
+  .flyout{ top:68px; right:8px }
+  .flyout .menu a.btn{ width:220px }
+}
+/* ===== Символы валют (по бокам) ===== */
+.currency-symbol {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 220px;
+  font-weight: 900;
+  color: rgba(11, 61, 145, 0.12); /* полупрозрачный синий */
+  text-shadow: 0 0 30px rgba(37, 99, 235, 0.2);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeInSymbol 1.8s ease forwards;
+}
+
+.currency-symbol.left {
+  left: 60px;
+  animation-delay: 0.4s;
+}
+
+.currency-symbol.right {
+  right: 60px;
+  animation-delay: 0.7s;
+}
+
+@keyframes fadeInSymbol {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) scale(1.2);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+
+/* === Мокрая печать (реалистичная) === */
+.stamp-wet {
+  position: absolute;
+  right: 80px;
+  top: 200px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 1px;
+  line-height: 1.3;
+  color: rgba(15, 60, 150, 0.9);
+  border: 6px solid rgba(15, 60, 150, 0.85);
+  background: radial-gradient(
+      circle at 30% 30%,
+      rgba(255,255,255,0.12) 0%,
+      rgba(0,0,0,0.05) 80%,
+      transparent 100%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+  transform: rotate(-5deg);
+  box-shadow:
+    inset 0 2px 6px rgba(0,0,0,0.1),
+    inset 0 -2px 6px rgba(255,255,255,0.1),
+    0 8px 18px rgba(0,0,0,0.05);
+  filter: drop-shadow(0 3px 8px rgba(0,0,0,0.08)) contrast(1.05);
+  pointer-events: none;
+}
+.stamp-wet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(255,255,255,0.18), transparent 60%);
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+}
+.stamp-wet::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'>\
+<filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter>\
+<rect width='100%' height='100%' filter='url(%23n)' fill='rgba(0,0,0,0.12)'/></svg>") center/cover no-repeat;
+  opacity: 0.1;
+  border-radius: 50%;
+}
+
+
